@@ -1,0 +1,19 @@
+# 秘密情報（APIキー）は絶対に上げない
+.env
+
+# ローカルのデータベース
+instance/
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

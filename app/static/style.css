@@ -1,0 +1,134 @@
+:root {
+  --accent: #e8603c;
+  --accent-weak: #fdebe5;
+  --bg: #faf7f4;
+  --surface: #ffffff;
+  --text: #2b2522;
+  --muted: #8a807a;
+  --border: #ece5df;
+  --star: #f2a516;
+  --danger: #c93a3a;
+  --radius: 14px;
+  --tabbar-h: 64px;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px 96px; } /* 下は＋ボタンと被らないよう余白 */
+
+.app-header {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 12px 16px; text-align: center;
+}
+.app-header h1 { margin: 0; font-size: 18px; letter-spacing: .05em; }
+
+.view { display: none; }
+.view.is-active { display: block; }
+
+/* ---------- buttons ---------- */
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 10px; padding: 10px 16px; font-size: 15px; cursor: pointer;
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-danger { color: var(--danger); border-color: #f1caca; }
+.btn-block { width: 100%; padding: 14px; font-size: 16px; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+/* ---------- pick ---------- */
+.pick-form { background: var(--surface); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); }
+.pick-label { display: block; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+.pick-form textarea {
+  width: 100%; font: inherit; font-size: 16px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; resize: vertical;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip {
+  border: 1px solid var(--border); background: var(--bg); border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--text);
+}
+.chip:active { background: var(--accent-weak); }
+
+.pick-result { margin-top: 16px; display: grid; gap: 10px; }
+.pick-card {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.pick-card h3 { margin: 0 0 4px; font-size: 16px; }
+.pick-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.source-note { font-size: 12px; color: var(--muted); }
+
+/* ---------- list ---------- */
+.search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-bar input, .search-bar select {
+  font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface);
+}
+.search-bar input { flex: 1; min-width: 0; }
+
+.card-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; cursor: pointer;
+}
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card h3 { margin: 0; font-size: 16px; }
+.stars-view { color: var(--star); letter-spacing: 1px; white-space: nowrap; }
+.stars-view .off { color: var(--border); }
+.meta { margin-top: 4px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { background: var(--accent-weak); color: var(--accent); border-radius: 6px; padding: 1px 8px; }
+.memo { margin: 8px 0 0; font-size: 14px; line-height: 1.6; }
+.empty { text-align: center; color: var(--muted); margin-top: 40px; }
+
+/* ---------- fab / tabbar ---------- */
+.fab {
+  position: fixed; right: 20px; bottom: calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom));
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  background: var(--accent); color: #fff; font-size: 28px; line-height: 1;
+  box-shadow: 0 6px 16px rgba(232, 96, 60, .35); cursor: pointer;
+}
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex; background: var(--surface); border-top: 1px solid var(--border);
+}
+.tab {
+  flex: 1; border: none; background: none; font-size: 12px; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+}
+.tab-icon { font-size: 20px; }
+.tab.is-active { color: var(--accent); font-weight: 700; }
+
+/* ---------- dialog ---------- */
+dialog {
+  width: min(560px, 100vw); max-height: 92vh; border: none; padding: 0;
+  border-radius: 18px 18px 0 0; margin: auto auto 0;
+}
+@media (min-width: 600px) { dialog { border-radius: 18px; margin: auto; } }
+dialog::backdrop { background: rgba(0, 0, 0, .35); }
+#edit-form { padding: 20px; display: grid; gap: 12px; }
+#edit-form h2 { margin: 0 0 4px; font-size: 18px; }
+#edit-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+#edit-form input:not([type=radio]), #edit-form textarea {
+  font: inherit; font-size: 16px; font-weight: 400; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; width: 100%;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.req { font-size: 11px; color: var(--accent); font-weight: 400; }
+.stars { border: none; padding: 0; margin: 0; }
+.stars legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px; }
+/* 右から並べて「hoverした星より左」を光らせるテクニック */
+.star-input { display: inline-flex; flex-direction: row-reverse; }
+.star-input input { position: absolute; opacity: 0; pointer-events: none; }
+.star-input label { font-size: 32px !important; color: var(--border); cursor: pointer; padding: 0 2px; }
+.star-input input:checked ~ label,
+.star-input label:hover, .star-input label:hover ~ label { color: var(--star); }
+.star-input input:focus-visible + label { outline: 2px solid var(--accent); border-radius: 4px; }
+.form-error { color: var(--danger); font-size: 14px; margin: 0; }
+.dialog-actions { display: flex; gap: 8px; align-items: center; }
+.spacer { flex: 1; }

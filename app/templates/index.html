@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8603c">
+  <title>マイグルメ帳</title>
+  <link rel="manifest" href="{{ url_for('main.manifest') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <h1>マイグルメ帳</h1>
+  </header>
+
+  <main>
+    <!-- 今日なに食べる？ -->
+    <section id="view-pick" class="view is-active" aria-labelledby="tab-pick">
+      <form id="pick-form" class="pick-form">
+        <label for="pick-query" class="pick-label">今日はどんな気分？</label>
+        <textarea id="pick-query" rows="2" maxlength="200"
+          placeholder="例: あっさりした麺類が食べたい / 前に行った作業しやすいカフェ"></textarea>
+        <div class="chips" id="pick-chips">
+          <button type="button" class="chip">あっさりした麺類</button>
+          <button type="button" class="chip">がっつり食べたい</button>
+          <button type="button" class="chip">作業できるカフェ</button>
+          <button type="button" class="chip">ヘルシーに</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">お店を選んでもらう</button>
+      </form>
+      <div id="pick-result" class="pick-result" aria-live="polite"></div>
+    </section>
+
+    <!-- お店ログ -->
+    <section id="view-log" class="view" aria-labelledby="tab-log">
+      <div class="search-bar">
+        <input id="search-q" type="search" placeholder="店名・メモで検索">
+        <select id="search-genre" aria-label="ジャンル">
+          <option value="">すべて</option>
+        </select>
+      </div>
+      <ul id="restaurant-list" class="card-list"></ul>
+      <p id="empty-msg" class="empty" hidden>まだお店がありません。右下の＋から登録しましょう。</p>
+    </section>
+  </main>
+
+  <button id="fab-add" class="fab" aria-label="お店を登録">＋</button>
+
+  <nav class="tabbar" role="tablist">
+    <button id="tab-pick" role="tab" class="tab is-active" data-view="view-pick" aria-selected="true">
+      <span class="tab-icon">🍽</span>今日なに食べる？
+    </button>
+    <button id="tab-log" role="tab" class="tab" data-view="view-log" aria-selected="false">
+      <span class="tab-icon">📒</span>お店ログ
+    </button>
+  </nav>
+
+  <!-- 登録・編集フォーム -->
+  <dialog id="edit-dialog">
+    <form id="edit-form" method="dialog" novalidate>
+      <h2 id="edit-title">お店を登録</h2>
+      <input type="hidden" name="id">
+      <label><span>店名 <span class="req">必須</span></span>
+        <input name="name" required maxlength="100" autocomplete="off">
+      </label>
+      <div class="row">
+        <label>ジャンル
+          <input name="genre" list="genre-options" maxlength="50" placeholder="ラーメン">
+        </label>
+        <label>エリア
+          <input name="area" maxlength="50" placeholder="渋谷">
+        </label>
+      </div>
+      <datalist id="genre-options"></datalist>
+      <fieldset class="stars">
+        <legend>評価 <span class="req">必須</span></legend>
+        <div class="star-input">
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+          <input type="radio" name="rating" id="r3" value="3" checked><label for="r3" title="3">★</label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+        </div>
+      </fieldset>
+      <label>行った日
+        <input name="visited_on" type="date">
+      </label>
+      <label>ひとことメモ
+        <textarea name="memo" rows="3" maxlength="500" placeholder="塩ラーメンがあっさりで美味しい"></textarea>
+      </label>
+      <p id="form-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-delete" class="btn btn-danger" hidden>削除</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-cancel" class="btn">キャンセル</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

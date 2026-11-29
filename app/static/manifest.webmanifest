@@ -1,0 +1,11 @@
+{
+  "name": "マイグルメ帳",
+  "short_name": "グルメ帳",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f4",
+  "theme_color": "#e8603c",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
